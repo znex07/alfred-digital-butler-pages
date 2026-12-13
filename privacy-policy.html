@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Privacy Policy — Alfred — Digital Butler</title>
+  <meta name="description" content="Privacy Policy for Alfred — Digital Butler (com.alfreddigitalbutler.app)." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <div class="nav-wrap">
+      <a class="brand" href="index.html">
+        <span class="brand-dot" aria-hidden="true"></span>
+        Alfred — Digital Butler
+      </a>
+      <nav aria-label="Primary">
+        <a href="index.html">Overview</a>
+        <a href="privacy-policy.html" aria-current="page">Privacy Policy</a>
+        <a href="data-deletion.html">Data Deletion</a>
+        <a href="terms.html">Terms of Use</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <span class="badge">Effective Date: December 13, 2026</span>
+      <h1>Privacy Policy</h1>
+      <p class="meta">
+        Application: <strong>Alfred — Digital Butler</strong> (<code>com.alfreddigitalbutler.app</code>) &bull;
+        Developer: <strong>Alfred Digital Butler</strong>
+      </p>
+    </section>
+
+    <div class="callout">
+      <strong>Plain-English Summary:</strong> Alfred — Digital Butler is a local-first, bring-your-own-model (BYOM) assistant.
+      We do not operate tracking servers, do not require accounts, do not sell personal data, and do not embed advertising or third-party analytics SDKs.
+    </div>
+
+    <h2>1. Overview</h2>
+    <p>
+      Alfred — Digital Butler is designed around strict data minimization. Your conversations, tasks, notes, preferences,
+      and API credentials remain stored privately on your own Android device unless you explicitly send a prompt or lookup
+      to an external AI, web search, or Model Context Protocol (MCP) service that you configured.
+    </p>
+
+    <h2>2. Data Stored Locally on Your Device</h2>
+    <p>
+      The following information is stored exclusively in your device's private application storage
+      (<code>SQLite</code> with FTS5 full-text search, <code>SharedPreferences</code>, and app-private model storage):
+    </p>
+    <ul>
+      <li>Chat conversations, threads, compressed rolling summaries, and pinned dossier facts.</li>
+      <li>Long-term ledger notes, workspace documents, task lists, reminders, and offline-queued prompts awaiting reconnection.</li>
+      <li>User-configured LLM provider settings, API keys, hybrid routing preferences, appearance themes, custom skills, and MCP server configurations.</li>
+      <li>Optional on-demand Tier 2 on-device small language model (SLM) bundles (MediaPipe / LiteRT-LM) and offline neural TTS voice assets (<code>sherpa_onnx</code>), which can be deleted from Manor Settings at any time.</li>
+    </ul>
+    <p>
+      Uninstalling the app or clearing Android app storage permanently removes all locally stored data.
+    </p>
+
+    <h2>3. User-Configured External Services (AI, Web Search &amp; MCP)</h2>
+    <p>
+      When you configure an external provider in <strong>Manor Settings</strong>—such as opt-in <strong>Firebase AI Logic</strong>
+      (protected by <strong>Firebase App Check / Android Play Integrity</strong>), or bring-your-own-key <strong>OpenAI</strong>,
+      <strong>Google Gemini</strong>, <strong>Groq</strong>, <strong>OpenRouter</strong>, <strong>OpenCode</strong>,
+      <strong>Custom OpenAI-Compatible APIs</strong>, <strong>Tavily</strong>, <strong>Brave Search</strong>,
+      <strong>DuckDuckGo</strong>, or user-configured <strong>MCP</strong> servers—and initiate a request:
+    </p>
+    <ul>
+      <li>Your prompt and relevant conversation or attached file context are sent directly over HTTPS from your device to the provider you chose.</li>
+      <li>When <strong>Firebase AI Logic</strong> is enabled, <strong>Firebase App Check (Android Play Integrity)</strong> verifies app integrity to prevent abuse; no advertising identifiers or tracking profiles are created.</li>
+      <li>When using an optional compact on-device model (Tier 2 SLM) or Offline / Local Only mode (Tier 3), inference and local note/task operations execute strictly on your device with zero external network transmission.</li>
+      <li>When pointing Alfred to a self-hosted local network server (such as <strong>Ollama</strong> or <strong>SearXNG</strong>), traffic stays within your local network.</li>
+      <li>Data transmitted to third-party services is governed by that provider's own privacy policy.</li>
+    </ul>
+
+    <h2>4. Device Permissions &amp; Zero-Permission File Access</h2>
+    <ul>
+      <li><strong>Microphone (<code>RECORD_AUDIO</code>)</strong>: Optional runtime permission requested only when you tap the microphone button to dictate voice messages via Android's system speech recognition service. Audio is never recorded in the background or uploaded to developer servers.</li>
+      <li><strong>Internet &amp; Network State (<code>INTERNET</code>, <code>ACCESS_NETWORK_STATE</code>)</strong>: Used to connect to your configured AI, search, or MCP endpoints, download optional on-device SLM or voice bundles when requested, and detect connectivity for hybrid routing and offline queue replay.</li>
+      <li><strong>Alarms &amp; Timers (<code>com.android.alarm.permission.SET_ALARM</code>)</strong>: Used solely when you ask Alfred to set an alarm or countdown timer offline, delegating directly to Android's system Clock app.</li>
+      <li><strong>Files, Images &amp; Folders (Storage Access Framework)</strong>: Attachments, avatars, custom audio, and local Obsidian/project folders use Android's Storage Access Framework (<code>ACTION_OPEN_DOCUMENT</code> and <code>ACTION_OPEN_DOCUMENT_TREE</code>), granting access only to the specific files or folders you explicitly choose—without requesting broad storage or photo/video library permissions.</li>
+    </ul>
+
+    <h2>5. Data Deletion</h2>
+    <p>
+      Because your data lives locally on your device, you can delete individual chat threads, tasks, reminders, workspaces,
+      or downloaded on-device models inside the app at any time, or wipe everything by clearing Android app storage or
+      uninstalling the app. See our <a href="data-deletion.html">Data Deletion Guide</a> for step-by-step instructions.
+    </p>
+
+    <h2>6. Children's Privacy</h2>
+    <p>
+      Alfred — Digital Butler is a general productivity tool and is not directed to children under 13.
+      We do not knowingly collect personal information from children.
+    </p>
+
+    <h2>7. Changes &amp; Contact</h2>
+    <p>
+      We may update this Privacy Policy as features evolve. Material updates will be posted on this page with an updated
+      Effective Date. For privacy questions or data inquiries, contact the developer using the support email address
+      listed on the Google Play Store page for <strong>Alfred — Digital Butler</strong>.
+    </p>
+  </main>
+
+  <footer>
+    &copy; 2026 Alfred Digital Butler &bull;
+    <a href="index.html">Overview</a> &bull;
+    <a href="data-deletion.html">Data Deletion</a> &bull;
+    <a href="terms.html">Terms of Use</a>
+  </footer>
+</body>
+</html>
